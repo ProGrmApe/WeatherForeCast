@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Weather Forecast for Districts - METMalaysia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="min-h-screen bg-gray-100 text-gray-900">
+    <!-- Header -->
+    <header class="bg-blue-900 text-white">
+      <div class="flex flex-wrap items-center justify-between gap-4 px-4 py-3 lg:px-6">
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded bg-white/10" aria-hidden="true">
+            <span class="text-lg font-bold">M</span>
+          </div>
+          <div>
+            <p class="text-xs font-medium uppercase tracking-wide text-blue-200">METMalaysia</p>
+            <p class="text-[10px] text-blue-300">Official Website of Malaysian Meteorological Department</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 text-sm">
+          <a href="#" class="flex items-center gap-1 text-blue-200 hover:text-white" aria-label="Hotline">
+            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+            </svg>
+            Talian Hotline 1-300-22-1638
+          </a>
+          <nav class="flex items-center gap-3" aria-label="Utility links">
+            <a href="#" class="text-blue-200 hover:text-white">F.A.Q</a>
+            <a href="#" class="text-blue-200 hover:text-white">Contact Us</a>
+            <a href="#" class="text-blue-200 hover:text-white">Complaint & Feedback</a>
+            <a href="#" class="text-blue-200 hover:text-white">Sitemap</a>
+          </nav>
+          <div class="flex items-center gap-2">
+            <button type="button" class="rounded bg-green-600 p-2 text-white hover:bg-green-500" aria-label="Search">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Main Navigation -->
+      <nav class="border-t border-blue-800 bg-blue-800" aria-label="Main navigation">
+        <div class="flex flex-wrap gap-1 px-4 py-2 lg:px-6">
+          <a href="#" class="rounded px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700">HOME</a>
+          <a href="#" class="rounded px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700">CORPORATE PROFILE</a>
+          <a href="#" class="rounded px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700">FORECAST</a>
+          <a href="#" class="rounded px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700">EARTHQUAKE</a>
+          <a href="#" class="rounded px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700">OBSERVATION</a>
+          <a href="#" class="rounded px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700">CLIMATE</a>
+          <a href="#" class="rounded px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700">PUBLICATION</a>
+          <a href="#" class="rounded px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700">EDUCATION</a>
+          <a href="#" class="rounded px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700">CONTACT US</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Breadcrumbs -->
+    <div class="border-b border-gray-200 bg-gray-200 px-4 py-2 lg:px-6">
+      <nav aria-label="Breadcrumb" class="text-sm text-gray-600">
+        <a href="#" class="hover:text-blue-600">Home</a>
+        <span class="mx-1">/</span>
+        <a href="#" class="hover:text-blue-600">Forecast</a>
+        <span class="mx-1">/</span>
+        <a href="#" class="hover:text-blue-600">Main Forecast</a>
+        <span class="mx-1">/</span>
+        <span class="font-medium text-gray-900" aria-current="page">District</span>
+      </nav>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="flex flex-col gap-6 px-4 py-6 lg:flex-row lg:px-6">
+      <!-- Left: Main Content -->
+      <main class="flex-1 space-y-4 rounded-lg bg-gray-100">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h1 class="text-2xl font-bold text-gray-800">Weather Forecast for Districts</h1>
+            <p id="location-label" class="mt-1 text-sm text-gray-600">Location: Kuala Lumpur</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="district-select" class="sr-only">Select district</label>
+            <select
+              id="district-select"
+              aria-label="Select district for weather forecast"
+              class="rounded border border-gray-300 bg-white px-4 py-2 text-sm text-gray-800 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+            >
+              <option value="1">Kuala Lumpur</option>
+              <option value="2">Petaling Jaya</option>
+              <option value="3">George Town</option>
+              <option value="4">Johor Bahru</option>
+              <option value="5">Ipoh</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="status-message" role="status" class="min-h-[1.5rem] text-sm text-gray-500"></p>
+
+        <section id="daily-forecast" aria-label="Daily weather forecast" class="space-y-0 rounded-lg bg-white shadow-sm">
+          <!-- Forecast cards rendered by JS -->
+        </section>
+      </main>
+
+      <!-- Right: Sidebar -->
+      <aside class="w-full lg:w-64 shrink-0" aria-label="Forecast categories">
+        <div class="rounded-lg bg-white p-4 shadow-sm">
+          <h2 class="mb-3 text-sm font-semibold uppercase tracking-wide text-gray-600">Forecast by</h2>
+          <nav class="space-y-1" aria-label="Forecast category navigation">
+            <a href="#" class="block rounded px-3 py-2 text-sm text-gray-700 hover:bg-gray-100" tabindex="0">States</a>
+            <a href="#" id="sidebar-districts" class="block rounded px-3 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700" tabindex="0" aria-current="page">Districts</a>
+            <a href="#" class="block rounded px-3 py-2 text-sm text-gray-700 hover:bg-gray-100" tabindex="0">Towns</a>
+            <a href="#" class="block rounded px-3 py-2 text-sm text-gray-700 hover:bg-gray-100" tabindex="0">Tourist Destinations</a>
+            <a href="#" class="block rounded px-3 py-2 text-sm text-gray-700 hover:bg-gray-100" tabindex="0">Waters</a>
+            <a href="#" class="block rounded px-3 py-2 text-sm text-gray-700 hover:bg-gray-100" tabindex="0">Shipping</a>
+          </nav>
+        </div>
+      </aside>
+    </div>
+
+    <script type="module" src="./dist/main.js"></script>
+  </body>
+</html>
